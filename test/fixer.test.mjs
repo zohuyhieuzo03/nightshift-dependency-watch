@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildPrBody, buildTirionTask, fixPackage } from "../src/fixer.mjs";
+import { STAGE_ARGS, buildPrBody, buildTirionTask, fixPackage } from "../src/fixer.mjs";
 import { fail, fakeRun, ok, tempRoot, testConfig } from "./helpers.mjs";
 
 const item = { name: "express", from: "4.17.1", to: "5.1.0", risk: "major", branch: "nightshift/express-5.1.0", key: "express@5.1.0" };
@@ -64,6 +64,24 @@ test("only the nightshift branch is ever pushed, never main", async () => {
   assert.equal(pushes.length, 1);
   assert.ok(pushes[0].endsWith("push --force origin HEAD:refs/heads/nightshift/express-5.1.0"));
 });
+
+test("staging uses exactly `git add -A`, with no pathspec that names an ignored path", async () => {
+  const { deps, run } = setup();
+  await fixPackage(item, deps);
+  assert.deepEqual(STAGE_ARGS, ["add", "-A"]);
+  const adds = run.calls.filter((c) => c.startsWith("git add"));
+  assert.deepEqual(adds, ["git add -A"]);
+  assert.ok(run.calls.indexOf("git add -A") < run.calls.findIndex((c) => c.includes(" commit ")));
+});
+
+for (const [step, prefix] of [["git add", "git add"], ["git commit", "git -c user.name"], ["git push", "git -c credential.helper="], ["gh pr create", "gh pr create"]]) {
+  test(`a failure at ${step} is an error result that names the step`, async () => {
+    const { deps } = setup({ script: [[prefix, fail("nope")]] });
+    const result = await fixPackage(item, deps);
+    assert.equal(result.status, "error");
+    assert.match(result.reason, new RegExp(`^${step} failed \\(exit 1\\): nope`));
+  });
+}
 
 test("an already open PR is reported, not duplicated", async () => {
   const { deps, run } = setup({ script: [["gh pr list", ok('[{"url":"https://github.com/o/r/pull/3"}]')]] });

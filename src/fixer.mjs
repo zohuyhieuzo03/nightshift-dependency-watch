@@ -3,7 +3,10 @@ import { ensureOk, outputOf, tail } from "./exec.mjs";
 export const MAX_TIRION_ATTEMPTS = 2;
 
 const AUTHOR = ["-c", "user.name=Dependency Night Watch", "-c", "user.email=nightshift@users.noreply.github.com"];
-const SOURCE_CHANGES = ["--", ".", ":(exclude)package.json", ":(exclude)package-lock.json", ":(exclude)node_modules"];
+const SOURCE_CHANGES = ["--", ".", ":(exclude)package.json", ":(exclude)package-lock.json"];
+
+/** `git add -A` stages package.json, the lockfile and Tirion's edits, and respects the target's .gitignore (node_modules). */
+export const STAGE_ARGS = ["add", "-A"];
 
 export function buildTirionTask(item, failure) {
   return [
@@ -73,19 +76,34 @@ async function upgradeAndTest(item, ctx) {
   return { ...tests, attempts, tirionSummary, reason: `tests still failing after ${attempts} Tirion attempt(s)` };
 }
 
-/** Commits, pushes the nightshift branch and opens the PR; returns the PR URL. */
-async function openPr(item, outcome, ctx) {
-  await git(ctx, ["add", "-A", "--", ".", ":(exclude)node_modules"]);
-  const diff = await git(ctx, ["diff", "--cached", "--stat", ...SOURCE_CHANGES]);
-  await git(ctx, [...AUTHOR, "commit", "-m", `chore(deps): bump ${item.name} from ${item.from} to ${item.to}`], "git commit");
-  // The branch is ours: a resumed step may push it again, so a non-fast-forward is allowed here.
-  const refspec = `HEAD:refs/heads/${item.branch}`;
-  await git(ctx, ["-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential", "push", "--force", "origin", refspec], "git push");
-  const body = buildPrBody({ item, attempts: outcome.attempts, sourceChanges: tail(diff.stdout, 1500), tirionSummary: outcome.tirionSummary });
-  const title = `chore(deps): bump ${item.name} from ${item.from} to ${item.to}`;
-  const args = ["pr", "create", "--base", ctx.base, "--head", item.branch, "--title", title, "--body", body];
+const prTitle = (item) => `chore(deps): bump ${item.name} from ${item.from} to ${item.to}`;
+
+/** Stages and commits the upgrade; returns the staged diffstat of source files. */
+async function commitChanges(item, ctx) {
+  await git(ctx, STAGE_ARGS, "git add");
+  const diff = await git(ctx, ["diff", "--cached", "--stat", ...SOURCE_CHANGES], "git diff");
+  await git(ctx, [...AUTHOR, "commit", "-m", prTitle(item)], "git commit");
+  return diff.stdout;
+}
+
+/** The branch is ours: a resumed step may push it again, so a non-fast-forward is allowed here. */
+async function pushBranch(item, ctx) {
+  const helper = ["-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential"];
+  await git(ctx, [...helper, "push", "--force", "origin", `HEAD:refs/heads/${item.branch}`], "git push");
+}
+
+async function createPr(item, body, ctx) {
+  const args = ["pr", "create", "--base", ctx.base, "--head", item.branch, "--title", prTitle(item), "--body", body];
   const created = ensureOk(await ctx.run("gh", args, { cwd: ctx.dir }), "gh pr create");
   return created.stdout.trim().split("\n").pop();
+}
+
+/** Commits, pushes the nightshift branch and opens the PR; returns the PR URL. A failure names its step. */
+async function openPr(item, outcome, ctx) {
+  const diff = await commitChanges(item, ctx);
+  await pushBranch(item, ctx);
+  const body = buildPrBody({ item, attempts: outcome.attempts, sourceChanges: tail(diff, 1500), tirionSummary: outcome.tirionSummary });
+  return createPr(item, body, ctx);
 }
 
 async function attemptFix(item, ctx) {
