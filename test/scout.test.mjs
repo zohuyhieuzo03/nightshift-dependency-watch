@@ -47,9 +47,21 @@ test("parseOutdated accepts npm's exit 1, empty output and rejects junk", () => 
   assert.throws(() => parseOutdated({ code: 2, stdout: "", stderr: "offline" }), /npm outdated failed/);
 });
 
-function scoutDeps(overrides = []) {
+const GATE_OK = { status: "OK" };
+const ISSUES = { total: 3, bySeverity: { MINOR: 1, MAJOR: 2 } };
+
+function fakeLog() {
+  const entries = [];
+  return { entries, write: (agent, step, status, detail = "") => entries.push({ agent, step, status, detail }) };
+}
+
+function scoutDeps(overrides = [], extra = {}) {
   const run = fakeRun([...overrides, ["npm outdated", { code: 1, stdout: OUTDATED, stderr: "" }], ["gh pr list", ok("[]")]]);
-  return { run, config: testConfig(tempRoot()), handled: () => new Set() };
+  const calls = [];
+  const qualityGate = async (project) => (calls.push(["gate", project]), GATE_OK);
+  const openIssues = async (project) => (calls.push(["issues", project]), ISSUES);
+  const config = testConfig(tempRoot(), { sonarProject: "org_app" });
+  return { run, config, handled: () => new Set(), log: fakeLog(), qualityGate, openIssues, sonarCalls: calls, ...extra };
 }
 
 test("scout clones, installs, lists outdated packages and queues them", async () => {
@@ -64,6 +76,51 @@ test("scout leaves out a package whose PR branch is open", async () => {
   const prs = JSON.stringify([{ headRefName: "nightshift/lodash-4.17.21", url: "u", statusCheckRollup: [] }]);
   const { queue } = await scout(scoutDeps([["gh pr list", ok(prs)]]));
   assert.deepEqual(queue.map((i) => i.name), ["chalk", "express"]);
+});
+
+test("scout logs and returns the Sonar summary", async () => {
+  const deps = scoutDeps();
+  const { sonar, queue } = await scout(deps);
+  assert.equal(queue.length, 3);
+  assert.deepEqual(deps.sonarCalls.sort(), [["gate", "org_app"], ["issues", "org_app"]]);
+  assert.equal(sonar.status, "ok");
+  assert.equal(sonar.qualityGate, "OK");
+  assert.equal(sonar.openIssues, 3);
+  assert.deepEqual(sonar.bySeverity, { MINOR: 1, MAJOR: 2 });
+  assert.deepEqual(deps.log.entries, [
+    { agent: "scout", step: "sonar", status: "ok", detail: "quality gate OK, 3 open issues (2 MAJOR, 1 MINOR)" }
+  ]);
+});
+
+test("scout warns when the quality gate is not OK", async () => {
+  const deps = scoutDeps([], { qualityGate: async () => ({ status: "ERROR" }), openIssues: async () => ({ total: 1, bySeverity: { INFO: 1 } }) });
+  const { sonar } = await scout(deps);
+  assert.equal(sonar.status, "warning");
+  assert.deepEqual(deps.log.entries.map((e) => [e.step, e.status, e.detail]), [
+    ["sonar", "warning", "quality gate ERROR, 1 open issue (1 INFO)"]
+  ]);
+});
+
+test("scout does not throw when Sonar reports errors or its calls throw", async () => {
+  const soft = scoutDeps([], {
+    qualityGate: async () => ({ status: "UNKNOWN", error: "responded 500" }),
+    openIssues: async () => ({ total: null, error: "timeout" })
+  });
+  const first = await scout(soft);
+  assert.equal(first.queue.length, 3);
+  assert.equal(first.sonar.status, "warning");
+  assert.deepEqual(first.sonar.errors, ["responded 500", "timeout"]);
+  assert.match(soft.log.entries[0].detail, /quality gate UNKNOWN, open issues unavailable \(timeout\)/);
+
+  const hard = scoutDeps([], {
+    qualityGate: async () => {
+      throw new Error("network down");
+    }
+  });
+  const second = await scout(hard);
+  assert.equal(second.queue.length, 3);
+  assert.equal(second.sonar.status, "warning");
+  assert.equal(hard.log.entries[0].status, "warning");
 });
 
 test("scout reports a failing npm ci", async () => {
@@ -82,4 +139,48 @@ test("heartbeat skips npm ci and reports new upgrades and failing PR checks", as
   assert.deepEqual(newItems.map((i) => i.key), ["express@5.1.0"]);
   assert.deepEqual(failedPrs, [{ branch: "nightshift/old-1.0.0", url: "https://pr/1", failedChecks: ["build"] }]);
   assert.equal(deps.run.count("npm ci"), 0);
+  assert.deepEqual(deps.log.entries, [], "no PRs were opened by the Fixer, so nothing is logged");
+});
+
+test("heartbeat logs the quality gate of each PR opened tonight", async () => {
+  const gateCalls = [];
+  const qualityGate = async (project, options) => (options && gateCalls.push([project, options]), { status: options?.pullRequest === 8 ? "ERROR" : "OK" });
+  const deps = scoutDeps([], { qualityGate });
+  const fixes = [
+    { status: "pr_opened", prUrl: "https://github.com/o/r/pull/7" },
+    { status: "pr_opened", prUrl: "https://github.com/o/r/pull/8" },
+    { status: "pr_opened", prUrl: "https://github.com/o/r/pull/7" },
+    { status: "needs_human", prUrl: "https://github.com/o/r/pull/9" },
+    { status: "idle", key: "slot-3" }
+  ];
+  await heartbeat(deps, [], fixes);
+  assert.deepEqual(gateCalls, [["org_app", { pullRequest: 7 }], ["org_app", { pullRequest: 8 }]]);
+  assert.deepEqual(deps.log.entries, [
+    { agent: "scout", step: "sonar-pr-7", status: "ok", detail: "quality gate OK" },
+    { agent: "scout", step: "sonar-pr-8", status: "warning", detail: "quality gate ERROR" }
+  ]);
+});
+
+test("heartbeat does not throw when a PR gate check fails or its log write fails", async () => {
+  const fixes = [{ status: "pr_opened", prUrl: "https://github.com/o/r/pull/4" }, { status: "pr_opened", prUrl: "https://github.com/o/r/pull/5" }];
+  const thrown = scoutDeps([], {
+    qualityGate: async () => {
+      throw new Error("network down");
+    }
+  });
+  await heartbeat(thrown, [], fixes);
+  assert.deepEqual(thrown.log.entries.map((e) => [e.step, e.status, e.detail]), [
+    ["sonar-pr-4", "warning", "quality gate UNKNOWN (network down)"],
+    ["sonar-pr-5", "warning", "quality gate UNKNOWN (network down)"]
+  ]);
+  const brokenLog = scoutDeps([], {
+    qualityGate: async () => ({ status: "UNKNOWN", error: "responded 500" }),
+    log: {
+      write() {
+        throw new Error("disk full");
+      }
+    }
+  });
+  const result = await heartbeat(brokenLog, [], fixes);
+  assert.deepEqual(result.failedPrs, []);
 });

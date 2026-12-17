@@ -17,3 +17,13 @@
 {"time":"2026-12-17T06:51:41.166Z","agent":"fixer","step":"slot-7","status":"idle","detail":"no package queued"}
 {"time":"2026-12-17T06:51:41.168Z","agent":"fixer","step":"slot-8","status":"idle","detail":"no package queued"}
 {"time":"2026-12-17T06:51:41.170Z","agent":"fixer","step":"slot-9","status":"idle","detail":"no package queued"}
+{"time":"2026-12-17T06:55:35.033Z","agent":"night","step":"night-2026-12-17-mxr7ayyt","status":"resumed","detail":"0.25h, heartbeat every 5 min"}
+{"time":"2026-12-17T06:56:23.142Z","agent":"scout","step":"heartbeat-1","status":"started","detail":""}
+{"time":"2026-12-17T06:56:25.551Z","agent":"scout","step":"heartbeat-1","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-17T07:01:23.143Z","agent":"scout","step":"heartbeat-2","status":"started","detail":""}
+{"time":"2026-12-17T07:01:25.708Z","agent":"scout","step":"heartbeat-2","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-17T07:06:23.142Z","agent":"scout","step":"heartbeat-3","status":"started","detail":""}
+{"time":"2026-12-17T07:06:25.600Z","agent":"scout","step":"heartbeat-3","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-17T07:06:25.602Z","agent":"reporter","step":"morning-report","status":"started","detail":""}
+{"time":"2026-12-17T07:06:26.642Z","agent":"reporter","step":"morning-report","status":"done","detail":"/Users/hieu.h.nguyen/dev/nightshift-dependency-watch/runs/2026-12-17/morning-report.md, telegram: sent"}
+{"time":"2026-12-17T07:06:26.650Z","agent":"night","step":"night-2026-12-17-mxr7ayyt","status":"succeeded","detail":"17 step(s) run in this process"}

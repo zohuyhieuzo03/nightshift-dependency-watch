@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 
 const DEFAULT_REPO = "https://github.com/zohuyhieuzo03/nightshift-sandbox-app";
+const DEFAULT_SONAR_PROJECT = "zohuyhieuzo03_nightshift-sandbox-app";
 
 function positiveNumber(name, value) {
   const number = Number(value);
@@ -22,6 +23,7 @@ export function loadConfig({ env = process.env, argv = [], cwd = process.cwd() }
   return {
     targetRepo: env.TARGET_REPO || DEFAULT_REPO,
     baseBranch: env.TARGET_BRANCH || "main",
+    sonarProject: env.SONAR_TARGET_PROJECT || DEFAULT_SONAR_PROJECT,
     hours: positiveNumber("hours", flags.hours ?? env.NIGHT_HOURS ?? "6"),
     heartbeatMinutes: positiveNumber("heartbeat minutes", flags["heartbeat-minutes"] ?? env.HEARTBEAT_MINUTES ?? "20"),
     telegramChatId: env.TELEGRAM_CHAT_ID || "",

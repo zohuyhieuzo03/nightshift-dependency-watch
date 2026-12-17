@@ -38,7 +38,7 @@ export function buildWorkflow(night) {
       inputStep(),
       toolStep("scout", "scout"),
       ...fixSlots.map((i) => toolStep(`fix_${i}`, "fix_package", { arguments: { index: i, queue: QUEUE } })),
-      ...beats.map((n) => toolStep(`heartbeat_${n}`, "heartbeat", { arguments: { number: n, known: QUEUE } })),
+      ...beats.map((n) => toolStep(`heartbeat_${n}`, "heartbeat", { arguments: { number: n, known: QUEUE, fixes: fixSlots.map((i) => `{{nodes.fix_${i}.content}}`) } })),
       toolStep("reporter", "reporter", {
         arguments: {
           scout: "{{nodes.scout.content}}",
@@ -74,7 +74,7 @@ function scoutTool(ctx) {
     description: "Clone or update the target, install it and queue upgrades by risk.",
     inputSchema: { type: "object", properties: {} },
     execute: async () => {
-      const work = async () => ({ status: "ok", queue: (await scout({ run: deps.run, config, handled })).queue });
+      const work = async () => ({ status: "ok", queue: (await scout({ run: deps.run, config, handled, log, qualityGate: deps.qualityGate, openIssues: deps.openIssues })).queue });
       const result = await guarded(log, "scout", "scout", work, (r) => describeQueue(r.queue));
       return { queue: [], ...result };
     }
@@ -107,8 +107,8 @@ function heartbeatTool(ctx) {
   return tool({
     name: "heartbeat",
     description: "Wait for the heartbeat's time, then look for new upgrades and failing PR checks.",
-    inputSchema: { type: "object", properties: { number: { type: "number" }, known: { type: "array" } } },
-    execute: async ({ number, known }) => {
+    inputSchema: { type: "object", properties: { number: { type: "number" }, known: { type: "array" }, fixes: { type: "array" } } },
+    execute: async ({ number, known, fixes }) => {
       const due = heartbeatTime(night, number);
       await deps.sleepUntil(due);
       const step = `heartbeat-${number}`;
@@ -116,7 +116,7 @@ function heartbeatTool(ctx) {
         log.write("scout", step, "skipped", "the night ran past this heartbeat");
         return { status: "skipped", newItems: [], failedPrs: [] };
       }
-      const work = async () => ({ status: "ok", ...(await heartbeat({ run: deps.run, config, handled }, known)) });
+      const work = async () => ({ status: "ok", ...(await heartbeat({ run: deps.run, config, handled, log, qualityGate: deps.qualityGate, openIssues: deps.openIssues }, known, fixes)) });
       const describe = (r) => `${r.newItems.length} new upgrade(s), ${r.failedPrs.length} PR(s) with failing checks`;
       const result = await guarded(log, "scout", step, work, describe);
       return { newItems: [], failedPrs: [], ...result };
@@ -138,7 +138,7 @@ function reporterTool(ctx) {
   });
 }
 
-/** `ctx` is { night, config, log, deps }; `deps` holds run, tirion, sleepUntil, now and fetchFn. */
+/** `ctx` is { night, config, log, deps }; `deps` holds run, tirion, sleepUntil, now and fetchFn (and optionally qualityGate and openIssues for Sonar). */
 export function createRunner(ctx, onEvent) {
   const tools = new ToolRegistry();
   for (const make of [scoutTool, fixTool, heartbeatTool, reporterTool]) tools.register(make(ctx));

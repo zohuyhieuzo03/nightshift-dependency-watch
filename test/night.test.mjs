@@ -21,7 +21,9 @@ function fakeDeps({ clock = () => START, script = [] } = {}) {
   const tirion = async () => ({ ok: true, status: "succeeded", summary: "" });
   const slept = [];
   const sleepUntil = async (time) => slept.push(time);
-  return { run, tirion, sleepUntil, slept, now: clock, fetchFn: async () => ({ ok: true }) };
+  const qualityGate = async () => ({ status: "OK" });
+  const openIssues = async () => ({ total: 0, bySeverity: {} });
+  return { run, tirion, sleepUntil, slept, now: clock, fetchFn: async () => ({ ok: true }), qualityGate, openIssues };
 }
 
 /** Saves checkpoints like the real saver, then "dies" at the checkpoint number `dieAt`. */
@@ -107,7 +109,8 @@ test("a step that finished but was never checkpointed is recovered from the log,
   await runNight(config, second);
   assert.equal(second.run.count("gh pr create") + prsOpened, 3, "each PR is opened exactly once");
   const report = readFileSync(join(root, "runs", loadNight(config.omegaDir).date, "morning-report.md"), "utf8");
-  assert.equal((report.match(/github\.com\/o\/r\/pull\//g) ?? []).length, 3);
+  const upgraded = report.split("## Upgraded (PRs to review)\n")[1].split("\n\n## ")[0];
+  assert.equal((upgraded.match(/github\.com\/o\/r\/pull\//g) ?? []).length, 3);
 });
 
 test("a night killed after its last checkpoint is closed without running anything again", async () => {

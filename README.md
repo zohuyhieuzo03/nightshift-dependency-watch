@@ -23,6 +23,8 @@ One night is one Omega workflow run (`src/workflow.mjs`), a chain of tool steps.
 | Heartbeat | `src/scout.mjs` | Every N minutes (default 20) a light Scout pass: anything new? Did a PR's checks fail? |
 | Reporter | `src/reporter.mjs` | Writes `runs/<YYYY-MM-DD>/morning-report.md`; sends it to Telegram if configured. |
 
+The agents also read SonarQube Cloud results: Scout logs the target's main quality gate and open issues, heartbeats check each nightshift PR's quality gate, and the morning report has a SonarQube section.
+
 Other modules: `night.mjs` (the loop and restart logic), `log.mjs` (JSONL log), `state.mjs` (atomic writes, checkpoints, the night record), `exec.mjs` (child processes), `config.mjs`.
 
 Child processes (git, npm, gh, tirion) get only `PATH`, `HOME`, `TMPDIR`, `TIRION_BUILD_PROVIDER_PROFILE`, `TIRION_BUILD_BASE_MODEL` and `GH_TOKEN`. Tirion also runs in an Omega `LocalSandbox` with `inheritEnv: false`.
@@ -39,7 +41,7 @@ cp .env.example .env     # fill in GH_TOKEN etc.
 npm run night -- --hours 6
 ```
 
-Settings (flag, then environment, then default): `--hours` / `NIGHT_HOURS` (6), `--heartbeat-minutes` / `HEARTBEAT_MINUTES` (20), `TARGET_REPO`, `TELEGRAM_CHAT_ID`, `TELEGRAM_BOT_TOKEN_FILE` (the token is read from that file and never logged).
+Settings (flag, then environment, then default): `--hours` / `NIGHT_HOURS` (6), `--heartbeat-minutes` / `HEARTBEAT_MINUTES` (20), `TARGET_REPO`, `SONAR_TARGET_PROJECT` (SonarQube Cloud project key of the target, default `zohuyhieuzo03_nightshift-sandbox-app`), `TELEGRAM_CHAT_ID`, `TELEGRAM_BOT_TOKEN_FILE` (the token is read from that file and never logged).
 
 Tests (no network; git, npm, gh and tirion are mocked): `npm test`.
 
@@ -55,3 +57,7 @@ If the kill lands after a package's PR was opened but before its checkpoint was 
 
 - At most 10 packages per night (`MAX_FIXERS`); the rest wait for the next night and are listed in the report.
 - A heartbeat that is more than one interval late after a restart is skipped and noted in the report.
+
+## License
+
+This project is MIT licensed. See [LICENSE](LICENSE).

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { createLog, logFile } from "../src/log.mjs";
 import { buildReport, report, sendTelegram } from "../src/reporter.mjs";
 import { tempRoot, testConfig } from "./helpers.mjs";
 
@@ -45,6 +46,45 @@ test("failing PR checks from heartbeats are listed once per branch", () => {
   const pr = { branch: "nightshift/a-1.0.1", url: "https://pr/5", failedChecks: ["build"] };
   const text = buildReport({ date: "d", scout: {}, heartbeats: [{ failedPrs: [pr] }, { failedPrs: [pr] }] });
   assert.equal(text.split("https://pr/5").length, 2);
+});
+
+test("the SonarQube section shows the main gate, open issues and each PR's latest gate", () => {
+  const entry = (step, status, detail) => ({ time: "t", agent: "scout", step, status, detail });
+  const logEntries = [
+    entry("sonar", "warning", "quality gate ERROR, 9 open issues (9 MAJOR)"),
+    entry("sonar", "ok", "quality gate OK, 3 open issues (2 MAJOR, 1 MINOR)"),
+    entry("sonar-pr-1", "warning", "quality gate ERROR"),
+    entry("sonar-pr-1", "ok", "quality gate OK"),
+    entry("sonar-pr-12", "warning", "quality gate UNKNOWN (timeout)"),
+    { agent: "fixer", step: "sonar-pr-99", status: "done", detail: "ignored" }
+  ];
+  const text = buildReport({ date: "d", fixes: [upgraded], logEntries });
+  const section = text.split("## SonarQube\n")[1].split("\n\n## ")[0];
+  assert.equal(
+    section,
+    [
+      "- Main branch: quality gate OK, 3 open issues (2 MAJOR, 1 MINOR)",
+      "- https://github.com/o/r/pull/1: quality gate OK",
+      "- PR #12: quality gate UNKNOWN (timeout)"
+    ].join("\n")
+  );
+});
+
+test("the SonarQube section says so when nothing was logged", () => {
+  const text = buildReport({ date: "d" });
+  assert.match(text, /## SonarQube\n- Main branch: no SonarQube result was logged\n\n## Notes/);
+});
+
+test("report reads the SonarQube entries from the night's log file and survives an unreadable one", async () => {
+  const root = tempRoot();
+  const config = testConfig(root);
+  const log = createLog(logFile(config.runsDir, "2026-12-17"));
+  log.write("scout", "sonar", "ok", "quality gate OK, 0 open issues");
+  const result = await report({ scout: {}, fixes: [] }, { config, date: "2026-12-17" });
+  assert.match(readFileSync(result.file, "utf8"), /- Main branch: quality gate OK, 0 open issues/);
+  mkdirSync(logFile(config.runsDir, "2026-12-18"), { recursive: true });
+  const unreadable = await report({ scout: {}, fixes: [] }, { config, date: "2026-12-18" });
+  assert.match(readFileSync(unreadable.file, "utf8"), /no SonarQube result was logged/);
 });
 
 test("sendTelegram posts to the bot API and truncates long text", async () => {
