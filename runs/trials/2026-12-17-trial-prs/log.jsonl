@@ -1,0 +1,47 @@
+{"time":"2026-12-17T07:10:50.906Z","agent":"night","step":"night-2026-12-17-mxr8000o","status":"started","detail":"0.2h, heartbeat every 4 min"}
+{"time":"2026-12-17T07:10:50.914Z","agent":"scout","step":"scout","status":"started","detail":""}
+{"time":"2026-12-17T07:10:55.249Z","agent":"scout","step":"sonar","status":"warning","detail":"quality gate NONE, 1 open issue (1 MINOR)"}
+{"time":"2026-12-17T07:10:55.250Z","agent":"scout","step":"scout","status":"done","detail":"6 upgrade(s) queued: dayjs@1.11.23, lodash@4.18.1, semver@7.8.6, chalk@6.0.1, express@5.3.0, uuid@14.0.3"}
+{"time":"2026-12-17T07:10:55.252Z","agent":"fixer","step":"dayjs@1.11.23","status":"started","detail":""}
+{"time":"2026-12-17T07:11:05.430Z","agent":"fixer","step":"dayjs@1.11.23","status":"pr_opened","detail":"https://github.com/zohuyhieuzo03/nightshift-sandbox-app/pull/1"}
+{"time":"2026-12-17T07:11:05.432Z","agent":"fixer","step":"lodash@4.18.1","status":"started","detail":""}
+{"time":"2026-12-17T07:11:13.105Z","agent":"fixer","step":"lodash@4.18.1","status":"pr_opened","detail":"https://github.com/zohuyhieuzo03/nightshift-sandbox-app/pull/2"}
+{"time":"2026-12-17T07:11:13.108Z","agent":"fixer","step":"semver@7.8.6","status":"started","detail":""}
+{"time":"2026-12-17T07:11:20.693Z","agent":"fixer","step":"semver@7.8.6","status":"pr_opened","detail":"https://github.com/zohuyhieuzo03/nightshift-sandbox-app/pull/3"}
+{"time":"2026-12-17T07:11:20.696Z","agent":"fixer","step":"chalk@6.0.1","status":"started","detail":""}
+{"time":"2026-12-17T07:11:28.064Z","agent":"fixer","step":"chalk@6.0.1","status":"pr_opened","detail":"https://github.com/zohuyhieuzo03/nightshift-sandbox-app/pull/4"}
+{"time":"2026-12-17T07:11:28.065Z","agent":"fixer","step":"express@5.3.0","status":"started","detail":""}
+{"time":"2026-12-17T07:11:36.268Z","agent":"fixer","step":"express@5.3.0","status":"pr_opened","detail":"https://github.com/zohuyhieuzo03/nightshift-sandbox-app/pull/5"}
+{"time":"2026-12-17T07:11:36.271Z","agent":"fixer","step":"uuid@14.0.3","status":"started","detail":""}
+{"time":"2026-12-17T07:11:43.427Z","agent":"fixer","step":"uuid@14.0.3","status":"pr_opened","detail":"https://github.com/zohuyhieuzo03/nightshift-sandbox-app/pull/6"}
+{"time":"2026-12-17T07:11:43.428Z","agent":"fixer","step":"slot-6","status":"idle","detail":"no package queued"}
+{"time":"2026-12-17T07:11:43.432Z","agent":"fixer","step":"slot-7","status":"idle","detail":"no package queued"}
+{"time":"2026-12-17T07:11:43.435Z","agent":"fixer","step":"slot-8","status":"idle","detail":"no package queued"}
+{"time":"2026-12-17T07:11:43.438Z","agent":"fixer","step":"slot-9","status":"idle","detail":"no package queued"}
+{"time":"2026-12-17T07:14:50.906Z","agent":"scout","step":"heartbeat-1","status":"started","detail":""}
+{"time":"2026-12-17T07:14:54.780Z","agent":"scout","step":"sonar-pr-1","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-17T07:14:55.034Z","agent":"scout","step":"sonar-pr-2","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-17T07:14:55.289Z","agent":"scout","step":"sonar-pr-3","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-17T07:14:55.545Z","agent":"scout","step":"sonar-pr-4","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-17T07:14:55.797Z","agent":"scout","step":"sonar-pr-5","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-17T07:14:56.050Z","agent":"scout","step":"sonar-pr-6","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-17T07:14:56.061Z","agent":"scout","step":"heartbeat-1","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-17T07:18:50.907Z","agent":"scout","step":"heartbeat-2","status":"started","detail":""}
+{"time":"2026-12-17T07:18:54.936Z","agent":"scout","step":"sonar-pr-1","status":"warning","detail":"quality gate UNKNOWN (fetch failed)"}
+{"time":"2026-12-17T07:18:54.946Z","agent":"scout","step":"sonar-pr-2","status":"warning","detail":"quality gate UNKNOWN (fetch failed)"}
+{"time":"2026-12-17T07:18:54.962Z","agent":"scout","step":"sonar-pr-3","status":"warning","detail":"quality gate UNKNOWN (fetch failed)"}
+{"time":"2026-12-17T07:18:54.976Z","agent":"scout","step":"sonar-pr-4","status":"warning","detail":"quality gate UNKNOWN (fetch failed)"}
+{"time":"2026-12-17T07:18:54.992Z","agent":"scout","step":"sonar-pr-5","status":"warning","detail":"quality gate UNKNOWN (fetch failed)"}
+{"time":"2026-12-17T07:18:55.008Z","agent":"scout","step":"sonar-pr-6","status":"warning","detail":"quality gate UNKNOWN (fetch failed)"}
+{"time":"2026-12-17T07:18:55.015Z","agent":"scout","step":"heartbeat-2","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-17T07:22:50.904Z","agent":"scout","step":"heartbeat-3","status":"started","detail":""}
+{"time":"2026-12-17T07:24:02.305Z","agent":"scout","step":"sonar-pr-1","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-17T07:24:02.558Z","agent":"scout","step":"sonar-pr-2","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-17T07:24:02.885Z","agent":"scout","step":"sonar-pr-3","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-17T07:24:03.138Z","agent":"scout","step":"sonar-pr-4","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-17T07:24:03.445Z","agent":"scout","step":"sonar-pr-5","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-17T07:24:04.246Z","agent":"scout","step":"sonar-pr-6","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-17T07:24:04.251Z","agent":"scout","step":"heartbeat-3","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-17T07:24:04.261Z","agent":"reporter","step":"morning-report","status":"started","detail":""}
+{"time":"2026-12-17T07:24:05.672Z","agent":"reporter","step":"morning-report","status":"done","detail":"/Users/hieu.h.nguyen/dev/nightshift-dependency-watch/runs/2026-12-17/morning-report.md, telegram: sent"}
+{"time":"2026-12-17T07:24:05.675Z","agent":"night","step":"night-2026-12-17-mxr8000o","status":"succeeded","detail":"17 step(s) run in this process"}
