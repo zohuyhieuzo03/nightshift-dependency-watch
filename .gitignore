@@ -4,3 +4,5 @@ node_modules/
 work/
 *.log
 .reference/
+*.local.sh
+runs/night-console.log
