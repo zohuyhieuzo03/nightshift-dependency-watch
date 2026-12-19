@@ -1,0 +1,168 @@
+{"time":"2026-12-19T16:45:32.316Z","agent":"night","step":"night-2026-12-19-mxunerdm","status":"started","detail":"6.25h, heartbeat every 20 min"}
+{"time":"2026-12-19T16:45:32.325Z","agent":"scout","step":"scout","status":"started","detail":""}
+{"time":"2026-12-19T16:45:37.952Z","agent":"scout","step":"sonar","status":"ok","detail":"quality gate OK, 1 open issue (1 MINOR)"}
+{"time":"2026-12-19T16:45:37.953Z","agent":"scout","step":"scout","status":"done","detail":"7 upgrade(s) queued: dayjs@1.11.23, lodash@4.18.1, semver@7.8.6, chalk@6.0.1, express@5.3.0, mime@4.1.2, uuid@14.0.3"}
+{"time":"2026-12-19T16:45:37.960Z","agent":"fixer","step":"dayjs@1.11.23","status":"started","detail":""}
+{"time":"2026-12-19T16:45:46.066Z","agent":"fixer","step":"dayjs@1.11.23","status":"pr_opened","detail":"https://github.com/zohuyhieuzo03/nightshift-sandbox-app/pull/7"}
+{"time":"2026-12-19T16:45:46.068Z","agent":"fixer","step":"lodash@4.18.1","status":"started","detail":""}
+{"time":"2026-12-19T16:45:53.357Z","agent":"fixer","step":"lodash@4.18.1","status":"pr_opened","detail":"https://github.com/zohuyhieuzo03/nightshift-sandbox-app/pull/8"}
+{"time":"2026-12-19T16:45:53.360Z","agent":"fixer","step":"semver@7.8.6","status":"started","detail":""}
+{"time":"2026-12-19T16:46:01.846Z","agent":"fixer","step":"semver@7.8.6","status":"pr_opened","detail":"https://github.com/zohuyhieuzo03/nightshift-sandbox-app/pull/9"}
+{"time":"2026-12-19T16:46:01.849Z","agent":"fixer","step":"chalk@6.0.1","status":"started","detail":""}
+{"time":"2026-12-19T16:46:10.092Z","agent":"fixer","step":"chalk@6.0.1","status":"pr_opened","detail":"https://github.com/zohuyhieuzo03/nightshift-sandbox-app/pull/10"}
+{"time":"2026-12-19T16:46:10.095Z","agent":"fixer","step":"express@5.3.0","status":"started","detail":""}
+{"time":"2026-12-19T16:46:18.739Z","agent":"fixer","step":"express@5.3.0","status":"pr_opened","detail":"https://github.com/zohuyhieuzo03/nightshift-sandbox-app/pull/11"}
+{"time":"2026-12-19T16:46:18.740Z","agent":"fixer","step":"mime@4.1.2","status":"started","detail":""}
+{"time":"2026-12-19T16:46:24.163Z","agent":"fixer","step":"mime@4.1.2","status":"needs_human","detail":"tests still failing after 2 Tirion attempt(s)"}
+{"time":"2026-12-19T16:46:24.165Z","agent":"fixer","step":"uuid@14.0.3","status":"started","detail":""}
+{"time":"2026-12-19T16:46:31.569Z","agent":"fixer","step":"uuid@14.0.3","status":"pr_opened","detail":"https://github.com/zohuyhieuzo03/nightshift-sandbox-app/pull/12"}
+{"time":"2026-12-19T16:46:31.571Z","agent":"fixer","step":"slot-7","status":"idle","detail":"no package queued"}
+{"time":"2026-12-19T16:46:31.574Z","agent":"fixer","step":"slot-8","status":"idle","detail":"no package queued"}
+{"time":"2026-12-19T16:46:31.578Z","agent":"fixer","step":"slot-9","status":"idle","detail":"no package queued"}
+{"time":"2026-12-19T17:05:32.324Z","agent":"scout","step":"heartbeat-1","status":"started","detail":""}
+{"time":"2026-12-19T17:05:35.801Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:05:36.375Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:05:36.588Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:05:36.817Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:05:37.065Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:05:37.279Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:05:37.280Z","agent":"scout","step":"heartbeat-1","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T17:25:32.319Z","agent":"scout","step":"heartbeat-2","status":"started","detail":""}
+{"time":"2026-12-19T17:25:35.963Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:25:36.241Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:25:36.517Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:25:36.801Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:25:37.151Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:25:37.424Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:25:37.426Z","agent":"scout","step":"heartbeat-2","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T17:45:32.320Z","agent":"scout","step":"heartbeat-3","status":"started","detail":""}
+{"time":"2026-12-19T17:45:38.804Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:45:39.077Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:45:39.347Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:45:39.619Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:45:39.892Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:45:40.161Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T17:45:40.162Z","agent":"scout","step":"heartbeat-3","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T18:05:32.319Z","agent":"scout","step":"heartbeat-4","status":"started","detail":""}
+{"time":"2026-12-19T18:05:35.933Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:05:36.211Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:05:36.485Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:05:36.761Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:05:37.038Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:05:37.387Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:05:37.388Z","agent":"scout","step":"heartbeat-4","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T18:25:32.319Z","agent":"scout","step":"heartbeat-5","status":"started","detail":""}
+{"time":"2026-12-19T18:25:37.818Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:25:38.347Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:25:38.973Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:25:39.513Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:25:39.724Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:25:40.296Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:25:40.297Z","agent":"scout","step":"heartbeat-5","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T18:45:32.318Z","agent":"scout","step":"heartbeat-6","status":"started","detail":""}
+{"time":"2026-12-19T18:45:38.179Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:45:38.418Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:45:38.644Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:45:38.955Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:45:39.228Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:45:39.947Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T18:45:39.949Z","agent":"scout","step":"heartbeat-6","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T19:05:32.316Z","agent":"scout","step":"heartbeat-7","status":"started","detail":""}
+{"time":"2026-12-19T19:05:35.810Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:05:36.343Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:05:36.554Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:05:36.763Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:05:36.989Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:05:37.203Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:05:37.212Z","agent":"scout","step":"heartbeat-7","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T19:25:32.319Z","agent":"scout","step":"heartbeat-8","status":"started","detail":""}
+{"time":"2026-12-19T19:25:35.196Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:25:35.761Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:25:35.985Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:25:36.211Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:25:36.792Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:25:37.014Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:25:37.015Z","agent":"scout","step":"heartbeat-8","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T19:45:32.316Z","agent":"scout","step":"heartbeat-9","status":"started","detail":""}
+{"time":"2026-12-19T19:45:37.969Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:45:38.181Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:45:38.395Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:45:38.608Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:45:39.184Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:45:39.418Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T19:45:39.427Z","agent":"scout","step":"heartbeat-9","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T20:05:32.317Z","agent":"scout","step":"heartbeat-10","status":"started","detail":""}
+{"time":"2026-12-19T20:05:35.550Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:05:36.083Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:05:36.319Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:05:36.548Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:05:36.772Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:05:37.006Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:05:37.007Z","agent":"scout","step":"heartbeat-10","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T20:25:32.317Z","agent":"scout","step":"heartbeat-11","status":"started","detail":""}
+{"time":"2026-12-19T20:25:36.903Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:25:37.212Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:25:37.629Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:25:38.237Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:25:38.888Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:25:39.432Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:25:39.433Z","agent":"scout","step":"heartbeat-11","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T20:45:32.319Z","agent":"scout","step":"heartbeat-12","status":"started","detail":""}
+{"time":"2026-12-19T20:45:38.095Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:45:38.702Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:45:38.914Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:45:39.625Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:45:39.845Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:45:40.067Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T20:45:40.076Z","agent":"scout","step":"heartbeat-12","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T21:05:32.317Z","agent":"scout","step":"heartbeat-13","status":"started","detail":""}
+{"time":"2026-12-19T21:05:38.241Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:05:38.784Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:05:39.468Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:05:39.719Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:05:39.952Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:05:40.495Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:05:40.495Z","agent":"scout","step":"heartbeat-13","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T21:25:32.315Z","agent":"scout","step":"heartbeat-14","status":"started","detail":""}
+{"time":"2026-12-19T21:25:35.329Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:25:35.897Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:25:36.106Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:25:36.330Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:25:36.907Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:25:37.132Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:25:37.141Z","agent":"scout","step":"heartbeat-14","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T21:45:32.317Z","agent":"scout","step":"heartbeat-15","status":"started","detail":""}
+{"time":"2026-12-19T21:45:37.970Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:45:38.544Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:45:38.969Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:45:39.257Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:45:39.488Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:45:39.698Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T21:45:39.707Z","agent":"scout","step":"heartbeat-15","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T22:05:32.317Z","agent":"scout","step":"heartbeat-16","status":"started","detail":""}
+{"time":"2026-12-19T22:05:38.509Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:05:38.787Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:05:39.102Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:05:39.383Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:05:39.659Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:05:40.023Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:05:40.024Z","agent":"scout","step":"heartbeat-16","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T22:25:32.318Z","agent":"scout","step":"heartbeat-17","status":"started","detail":""}
+{"time":"2026-12-19T22:25:36.022Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:25:36.242Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:25:36.469Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:25:36.797Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:25:37.010Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:25:37.244Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:25:37.253Z","agent":"scout","step":"heartbeat-17","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T22:45:32.318Z","agent":"scout","step":"heartbeat-18","status":"started","detail":""}
+{"time":"2026-12-19T22:45:37.849Z","agent":"scout","step":"sonar-pr-7","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:45:38.375Z","agent":"scout","step":"sonar-pr-8","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:45:38.587Z","agent":"scout","step":"sonar-pr-9","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:45:39.120Z","agent":"scout","step":"sonar-pr-10","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:45:39.333Z","agent":"scout","step":"sonar-pr-11","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:45:39.899Z","agent":"scout","step":"sonar-pr-12","status":"ok","detail":"quality gate OK"}
+{"time":"2026-12-19T22:45:39.900Z","agent":"scout","step":"heartbeat-18","status":"done","detail":"0 new upgrade(s), 0 PR(s) with failing checks"}
+{"time":"2026-12-19T22:45:39.914Z","agent":"reporter","step":"morning-report","status":"started","detail":""}
+{"time":"2026-12-19T22:45:40.881Z","agent":"reporter","step":"morning-report","status":"done","detail":"/Users/hieu.h.nguyen/dev/nightshift-dependency-watch/runs/2026-12-19/morning-report.md, telegram: sent"}
+{"time":"2026-12-19T22:45:40.891Z","agent":"night","step":"night-2026-12-19-mxunerdm","status":"succeeded","detail":"32 step(s) run in this process"}
