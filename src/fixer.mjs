@@ -59,6 +59,20 @@ async function findOpenPr(ctx, branch) {
   return JSON.parse(result.stdout || "[]")[0]?.url;
 }
 
+const TIRION_LOG_TAIL = 200;
+const TIRION_REASON_TAIL = 500;
+
+function describeTirionFailure(answer, max) {
+  const stderr = tail(answer.stderr, max).replaceAll(/\s*\n\s*/g, " | ") || "(no stderr)";
+  return `${answer.status} (exit ${answer.exitCode ?? "unknown"}): ${stderr}`;
+}
+
+/** Logs a Tirion call that did not succeed (agent "tirion", status "failed") and returns the text for the needs_human reason. */
+function noteTirionFailure(item, ctx, answer) {
+  ctx.log?.write("tirion", item.key, "failed", describeTirionFailure(answer, TIRION_LOG_TAIL));
+  return describeTirionFailure(answer, TIRION_REASON_TAIL);
+}
+
 /** Installs the new version, then lets Tirion adapt the code until tests pass or attempts run out. */
 async function upgradeAndTest(item, ctx) {
   await git(ctx, ["checkout", "-f", "-B", item.branch, `origin/${ctx.base}`]);
@@ -67,13 +81,16 @@ async function upgradeAndTest(item, ctx) {
   let tests = await runTests(ctx);
   let attempts = 0;
   let tirionSummary = "";
+  let tirionFailure = "";
   while (!tests.green && attempts < MAX_TIRION_ATTEMPTS) {
     attempts += 1;
     const answer = await ctx.tirion(buildTirionTask(item, tests.output));
     tirionSummary = answer.summary;
+    tirionFailure = answer.ok ? "" : noteTirionFailure(item, ctx, answer);
     tests = await runTests(ctx);
   }
-  return { ...tests, attempts, tirionSummary, reason: `tests still failing after ${attempts} Tirion attempt(s)` };
+  const reason = `tests still failing after ${attempts} Tirion attempt(s)`;
+  return { ...tests, attempts, tirionSummary, reason: tirionFailure ? `${reason}; Tirion failed: ${tirionFailure}` : reason };
 }
 
 const prTitle = (item) => `chore(deps): bump ${item.name} from ${item.from} to ${item.to}`;
@@ -131,8 +148,8 @@ function recoverResult(entry) {
  * Fixer: upgrade one package on its own branch and open a PR when tests are green.
  * Never throws for an expected failure: the result says what happened.
  */
-export async function fixPackage(item, { run, tirion, config, previous }) {
-  const ctx = { run, tirion, dir: config.targetDir, base: config.baseBranch };
+export async function fixPackage(item, { run, tirion, config, previous, log }) {
+  const ctx = { run, tirion, log, dir: config.targetDir, base: config.baseBranch };
   const base = { name: item.name, from: item.from, to: item.to, risk: item.risk, key: item.key, branch: item.branch };
   const earlier = previous(item.key);
   if (earlier) return { ...base, ...recoverResult(earlier) };

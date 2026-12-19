@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 
-/** The only variables a child process (git, npm, gh, tirion) receives from the parent environment. */
-export const ALLOWED_ENV = ["PATH", "HOME", "TMPDIR", "TIRION_BUILD_PROVIDER_PROFILE", "TIRION_BUILD_BASE_MODEL", "GH_TOKEN"];
+/** The only variables a child process (git, npm, gh, tirion) receives from the parent environment. Tirion needs USER to find the Claude account. */
+export const ALLOWED_ENV = ["PATH", "HOME", "USER", "TMPDIR", "TIRION_BUILD_PROVIDER_PROFILE", "TIRION_BUILD_BASE_MODEL", "GH_TOKEN"];
 
 const MAX_OUTPUT_BYTES = 32 * 1024 * 1024;
 const DEFAULT_TIMEOUT_MS = 30 * 60_000;

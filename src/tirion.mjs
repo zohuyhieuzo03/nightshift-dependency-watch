@@ -21,6 +21,12 @@ export function createTirion({ dir, env = pickEnv(), runner = new CommandSubagen
       timeoutMs: TIRION_TIMEOUT_MS
     });
     const result = await runner.run({ task, profile, sandbox });
-    return { ok: result.status === "succeeded", status: result.status, summary: tail(result.stdout || result.stderr, 1500) };
+    return {
+      ok: result.status === "succeeded",
+      status: result.status,
+      exitCode: result.exitCode,
+      stderr: tail(result.stderr, 1500),
+      summary: tail(result.stdout || result.stderr, 1500)
+    };
   };
 }

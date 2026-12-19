@@ -5,14 +5,16 @@ import { fail, fakeRun, ok, tempRoot, testConfig } from "./helpers.mjs";
 
 const item = { name: "express", from: "4.17.1", to: "5.1.0", risk: "major", branch: "nightshift/express-5.1.0", key: "express@5.1.0" };
 
-function setup({ script = [], tirionOk = true } = {}) {
+function setup({ script = [], tirionOk = true, tirionAnswer } = {}) {
   const run = fakeRun([...script, ["gh pr list", ok("[]")], ["gh pr create", ok("https://github.com/o/r/pull/7\n")]]);
   const tasks = [];
   const tirion = async (task) => {
     tasks.push(task);
-    return { ok: tirionOk, status: "succeeded", summary: "changed app.js" };
+    return tirionAnswer ?? { ok: tirionOk, status: "succeeded", summary: "changed app.js" };
   };
-  return { deps: { run, tirion, config: testConfig(tempRoot()), previous: () => undefined }, run, tasks };
+  const logged = [];
+  const log = { write: (...entry) => logged.push(entry) };
+  return { deps: { run, tirion, log, config: testConfig(tempRoot()), previous: () => undefined }, run, tasks, logged };
 }
 
 const failingThenGreen = (failures) => (line, count) => (count <= failures ? fail("1 failing test") : ok("all green"));
@@ -47,6 +49,25 @@ test("still red after two Tirion attempts: branch discarded, needs a human", asy
   assert.ok(run.calls.includes("git branch -D nightshift/express-5.1.0"));
   assert.equal(run.count("git push"), 0);
   assert.equal(run.count("gh pr create"), 0);
+});
+
+test("a failed Tirion call is logged and its stderr tail is in the needs_human reason", async () => {
+  const tirionAnswer = { ok: false, status: "failed", exitCode: 1, stderr: "error: This Claude plan is unavailable.\nCheck the provider", summary: "" };
+  const { deps, logged } = setup({ script: [["npm test", fail("still broken")]], tirionAnswer });
+  const result = await fixPackage(item, deps);
+  assert.equal(result.status, "needs_human");
+  assert.match(result.reason, /^tests still failing after 2 Tirion attempt\(s\); Tirion failed: failed \(exit 1\): error: This Claude plan is unavailable\. \| Check the provider$/);
+  const entries = logged.filter(([agent]) => agent === "tirion");
+  assert.equal(entries.length, 2);
+  assert.deepEqual(entries[0].slice(0, 3), ["tirion", item.key, "failed"]);
+  assert.match(entries[0][3], /exit 1.*plan is unavailable/);
+});
+
+test("a successful Tirion call writes no tirion log line and leaves the reason plain", async () => {
+  const { deps, logged } = setup({ script: [["npm test", fail("still broken")]] });
+  const result = await fixPackage(item, deps);
+  assert.equal(result.reason, "tests still failing after 2 Tirion attempt(s)");
+  assert.equal(logged.filter(([agent]) => agent === "tirion").length, 0);
 });
 
 test("a failing npm install is a needs-a-human result without calling Tirion", async () => {

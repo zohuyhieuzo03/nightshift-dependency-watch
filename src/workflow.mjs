@@ -94,7 +94,7 @@ function fixTool(ctx) {
         log.write("fixer", `slot-${index}`, "idle", "no package queued");
         return { status: "idle", key: `slot-${index}` };
       }
-      const work = () => fixPackage(item, { run: deps.run, tirion: deps.tirion, config, previous });
+      const work = () => fixPackage(item, { run: deps.run, tirion: deps.tirion, config, previous, log });
       const result = await guarded(log, "fixer", item.key, work, (r) => r.prUrl ?? r.reason ?? "");
       return { key: item.key, name: item.name, from: item.from, to: item.to, risk: item.risk, ...result };
     }

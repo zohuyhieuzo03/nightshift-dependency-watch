@@ -27,7 +27,7 @@ The agents also read SonarQube Cloud results: Scout logs the target's main quali
 
 Other modules: `night.mjs` (the loop and restart logic), `log.mjs` (JSONL log), `state.mjs` (atomic writes, checkpoints, the night record), `exec.mjs` (child processes), `config.mjs`.
 
-Child processes (git, npm, gh, tirion) get only `PATH`, `HOME`, `TMPDIR`, `TIRION_BUILD_PROVIDER_PROFILE`, `TIRION_BUILD_BASE_MODEL` and `GH_TOKEN`. Tirion also runs in an Omega `LocalSandbox` with `inheritEnv: false`.
+Child processes (git, npm, gh, tirion) get only `PATH`, `HOME`, `USER`, `TMPDIR`, `TIRION_BUILD_PROVIDER_PROFILE`, `TIRION_BUILD_BASE_MODEL` and `GH_TOKEN`. Tirion also runs in an Omega `LocalSandbox` with `inheritEnv: false`.
 
 Every step appends a line `{time, agent, step, status, detail}` to `runs/<date>/log.jsonl`.
 
