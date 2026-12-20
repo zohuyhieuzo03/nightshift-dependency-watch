@@ -53,6 +53,23 @@ Tests (no network; git, npm, gh and tirion are mocked): `npm test`.
 
 If the kill lands after a package's PR was opened but before its checkpoint was saved, the Fixer finds the outcome in `log.jsonl` (or an open PR on the branch) and does not open a second PR. The report notes how many times the process was restarted. Omega warns that tool steps are not journaled (`OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT`); the log lookup is what covers that gap.
 
+## Tools used
+
+- **Tirion** was the main tool used to build the project.
+- **Claude Code** (Anthropic) was used once to find out why sandboxed Tirion calls failed (`USER` was missing from `ALLOWED_ENV`; Tirion made the fix itself), and to record the demo video.
+- **SonarQube Cloud** checks every push.
+
+## Results
+
+The unattended run of 2026-12-19:
+
+- It ran for 6h00m.
+- It opened 6 upgrade PRs, and every PR passed the SonarQube quality gate.
+- It left 1 package (`mime`) for a human, because Tirion could not start.
+- After the fix, Tirion upgraded `mime` in PR #13 of the sandbox app.
+
+Files: [log.jsonl](runs/2026-12-19/log.jsonl), [morning-report.md](runs/2026-12-19/morning-report.md).
+
 ## Limits
 
 - At most 10 packages per night (`MAX_FIXERS`); the rest wait for the next night and are listed in the report.
